@@ -93,8 +93,40 @@
 -- ON a.category = c.category;
 
 
+WITH Portfolio AS (
+    SELECT
+        a.client_id,
+        a.property,
+        a.category,
+        b.market_value,
+        SUM(b.market_value) OVER(
+            PARTITION BY a.client_id
+        ) AS total_client_value
+    FROM Clients a
+    JOIN Property_Details b
+        ON a.property = b.property
+    JOIN Category c
+        ON a.category = c.category
+)
 
+SELECT
+    client_id,
+    property,
+    category,
+    market_value,
+    total_client_value,
 
+    RANK() OVER(
+        PARTITION BY category
+        ORDER BY total_client_value DESC
+    ) AS portfolio_rank,
+
+    DENSE_RANK() OVER(
+        PARTITION BY category
+        ORDER BY market_value DESC
+    ) AS property_rank
+
+FROM Portfolio;
 
 
 
