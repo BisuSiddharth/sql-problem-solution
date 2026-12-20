@@ -1,0 +1,69 @@
+
+-- SHOW DATABASES;
+-- USE real_state_db;
+
+-- CREATE TABLE Clients(
+--     client_id INT PRIMARY KEY,
+--     property VARCHAR(100),
+--     category VARCHAR(50)
+-- );
+
+-- CREATE TABLE Property_Details(
+--     property VARCHAR(50) PRIMARY KEY,
+--     market_value DECIMAL(15,2),
+--     initial_value DECIMAL(15,2)
+-- );
+
+-- CREATE TABLE Category(
+--     category VARCHAR(50) PRIMARY KEY,
+--     percentage_inc DECIMAL(5,2),
+--     minimum_funds_to_buy DECIMAL(15,2)
+-- );
+
+-- SHOW TABLES;
+
+-- INSERT INTO Clients (client_id, property, category)
+-- VALUES
+-- (101, 'Green Villa', 'Residential'),
+-- (102, 'Skyline Tower', 'Commercial'),
+-- (103, 'Lake View', 'Residential'),
+-- (104, 'Tech Park', 'Industrial'),
+-- (105, 'Green Villa', 'Residential'),
+-- (106, 'City Mall', 'Commercial'),
+-- (107, 'Tech Park', 'Industrial'),
+-- (108, 'Lake View', 'Residential');
+
+-- INSERT INTO Property_Details (property, market_value, initial_value)
+-- VALUES
+-- ('Green Villa', 8000000, 6000000),
+-- ('Skyline Tower', 15000000, 12000000),
+-- ('Lake View', 5000000, 4000000),
+-- ('Tech Park', 25000000, 20000000),
+-- ('City Mall', 18000000, 15000000);
+
+
+-- INSERT INTO Category (category, percentage_inc, minimum_funds_to_buy)
+-- VALUES
+-- ('Residential', 15, 2000000),
+-- ('Commercial', 20, 5000000),
+-- ('Industrial', 25, 10000000);
+
+-- SELECT * FROM Clients;
+-- SELECT * FROM Property_Details;
+-- SELECT * FROM Category;
+
+
+-- SELECT a.client_id, 
+--     a.property, 
+--     c.category,     
+--     b.initial_value, 
+--     b.market_value, 
+--     c.percentage_inc
+-- FROM Clients a 
+-- JOIN Property_Details b 
+-- ON a.property = b.property 
+-- JOIN Category c 
+-- ON a.category = c.category;
+
+
+
