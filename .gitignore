@@ -1,0 +1,7 @@
+*.session.sql
+local-*.sql
+.vscode/
+.env
+*.log
+*.db
+.DS_Store
