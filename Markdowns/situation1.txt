@@ -1,0 +1,91 @@
+SQL Situational Problem: Real Estate Investment Portfolio
+Business Scenario
+A real estate investment company manages multiple clients who invest in different properties.
+
+Each client is associated with:
+- A property they have invested in.
+- An investment category that determines the expected percentage appreciation and minimum funds required to purchase a property.
+The company wants to analyse its clients' investments and calculate the total current value of each client's property portfolio.
+
+1. Database Schema
+You have three tables.
+
+Table 1: Clients
+
+Stores information about clients and their selected properties.
+client_id	property	category
+101	Green Villa	Residential
+102	Skyline Tower	Commercial
+103	Lake View	Residential
+104	Tech Park	Industrial
+105	Green Villa	Residential
+106	City Mall	Commercial
+107	Tech Park	Industrial
+108	Lake View	Residential
+
+Table 2: Property_Details
+
+Stores the financial information of each property.
+property	market_value	initial_value
+Green Villa	8000000	6000000
+Skyline Tower	15000000	12000000
+Lake View	5000000	4000000
+Tech Park	25000000	20000000
+City Mall	18000000	15000000
+
+Table 3: Category
+
+Stores the investment rules for each category.
+category	percentage_inc	minimum_funds_to_buy
+Residential	15	2000000
+Commercial	20	5000000
+Industrial	25	10000000
+All monetary values are in INR. Percentage values represent percentages, not decimal multipliers.
+
+2. Problem Statement
+Write an SQL query to generate a report for every client containing the following information:
+Column	Description
+client_id	Unique client identifier
+property	Property associated with the client
+category	Property category
+initial_value	Original property value
+market_value	Current market value
+percentage_inc	Expected category appreciation percentage
+minimum_funds_to_buy	Minimum funds required for that category
+appreciation_value	Increase in property value from initial to current value
+expected_value	Initial value increased by category appreciation
+total_client_value	Total current value of all properties associated with that client
+
+Business Rules
+1. Join all three tables using their appropriate columns.
+2. Calculate appreciation_value:
+   market_value - initial_value
+
+3. Calculate expected_value:
+   initial_value \times (1 + percentage_inc/100)
+
+4. Calculate total_client_value as the sum of the current market values of all properties associated with the client.
+5. The report must contain one row per client-property association.
+6. Do not use GROUP BY to collapse the result into one row per client.
+
+3. Expected Output
+client_id	property	market_value	expected_value	appreciation_value	total_client_value
+101	Green Villa	8000000	6900000	2000000	8000000
+102	Skyline Tower	15000000	14400000	3000000	15000000
+103	Lake View	5000000	4600000	1000000	5000000
+104	Tech Park	25000000	25000000	5000000	25000000
+105	Green Villa	8000000	6900000	2000000	8000000
+106	City Mall	18000000	18000000	3000000	18000000
+107	Tech Park	25000000	25000000	5000000	25000000
+108	Lake View	5000000	4600000	1000000	5000000
+
+
+4. Your SQL Challenge
+Try solving this using:
+- INNER JOIN
+- CASE (optional)
+- SUM() OVER()
+- PARTITION BY
+- Arithmetic calculations
+
+Hint: The interesting part is calculating total_client_value without collapsing the rows.

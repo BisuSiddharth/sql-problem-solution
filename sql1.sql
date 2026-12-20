@@ -2,7 +2,22 @@
 -- USE Practice;
 
 
+-- SELECT *, ROW_NUMBER() OVER(PARTITION BY country ORDER BY age) 
+-- AS row_num FROM Customers;
 
+-- SELECT *, age - LAG(age) OVER(ORDER BY customer_id) 
+-- AS ageDifference 
+-- FROM Customers;
+
+-- SELECT *, RANK() OVER(ORDER BY age DESC) AS rank
+-- FROM Customers;
+
+-- SELECT *, ROW_NUMBER() OVER(ORDER BY age) AS row_num 
+-- FROM Customers;
+-- SELECT *, RANK() OVER(ORDER BY age) AS rank 
+-- FROM Customers;
+-- SELECT *, DENSE_RANK() OVER(ORDER BY age) AS dense_rank
+-- FROM Customers;
 
 -- SELECT * FROM Customers ORDER BY age LIMIT 1
 -- OFFSET 1;
