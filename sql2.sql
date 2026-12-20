@@ -53,7 +53,8 @@
 -- SELECT * FROM Category;
 
 
--- SELECT a.client_id, 
+-- SELECT 
+--     a.client_id, 
 --     a.property, 
 --     c.category,     
 --     b.initial_value, 
@@ -63,7 +64,41 @@
 -- JOIN Property_Details b 
 -- ON a.property = b.property 
 -- JOIN Category c 
+-- ON a.category = c.category
+-- ORDER BY a.client_id;
+
+
+-- SELECT
+--     a.category AS Category,
+--     b.initial_value AS Initial_Value,
+--     b.market_value AS Market_Value,
+--     b.property,
+--     b.market_value - b.initial_value AS appreciation_value,
+--     ROUND(100 * (b.market_value - b.initial_value) / NULLIF(b.initial_value, 0), 2) AS appreciation_percentage,
+--     ROUND(b.initial_value * (1 + (c.percentage_inc / 100)), 2) AS expected_value,
+--     ROUND(b.market_value - b.initial_value * (1 + (c.percentage_inc / 100)), 2) AS Difference
+-- FROM Clients a JOIN Property_Details b
+-- ON a.property = b.property JOIN Category c
 -- ON a.category = c.category;
+
+-- SELECT
+--     a.client_id,
+--     a.property,
+--     a.category,
+--     b.market_value,
+--     c.minimum_funds_to_buy,
+--     SUM(b.market_value) OVER(PARTITION BY client_id)
+-- FROM Clients a JOIN Property_Details b 
+-- ON a.property = b.property JOIN Category c
+-- ON a.category = c.category;
+
+
+
+
+
+
+
+
 
 
 
