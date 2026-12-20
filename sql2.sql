@@ -87,7 +87,7 @@
 --     a.category,
 --     b.market_value,
 --     c.minimum_funds_to_buy,
---     SUM(b.market_value) OVER(PARTITION BY client_id)
+--     SUM(b.market_value) OVER(PARTITION BY client_id) AS total_client_value
 -- FROM Clients a JOIN Property_Details b 
 -- ON a.property = b.property JOIN Category c
 -- ON a.category = c.category;
